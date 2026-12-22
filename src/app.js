@@ -23,10 +23,12 @@ app.use("/projects", projectsRouter);
 app.use("/tasks", tasksRouter);
 app.use("/stats", statsRouter);
 
-// Kept on purpose: the assignment's final checks call it to test the 500 handler
-app.get("/boom", () => {
-  throw new Error("test crash");
-});
+// Development-only error testing route
+if (process.env.NODE_ENV !== "production") {
+  app.get("/boom", () => {
+    throw new Error("test crash");
+  });
+}
 
 app.use(notFound);
 app.use(errorHandler);

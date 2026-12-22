@@ -73,11 +73,9 @@ task-manager-api/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/yasmin3802/task-manager-api
 cd task-manager-api
 ```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your repository URL.
 
 ### 2. Install dependencies
 
