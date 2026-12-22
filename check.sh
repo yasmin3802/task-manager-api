@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Task Manager API: automatic check of the whole assignment.
+# Task Manager API: automated integration tests.
 #
-# BEFORE YOU RUN IT (Git Bash):
-#   1. Stop the server (Ctrl+C), delete data/db.json, start it again: npm run dev
-#   2. In a second terminal, in the project folder:   bash check.sh
-#   3. When it asks, restart the server and run:      bash check.sh restart
-
+# BEFORE RUNNING:
+#   1. Stop the server, delete data/db.json, and start it again:
+#      npm run dev
+#   2. In a second terminal, run:
+#      bash check.sh
+#   3. After the first test run, restart the server and run:
+#      bash check.sh restart
 B=${BASE:-localhost:3000}
 H='Content-Type: application/json'
 
@@ -108,7 +110,7 @@ check "no body at all is 400"                 400 'name is required'            
 check "missing project is 404"                404 'Project not found'              "$B/projects/99"
 check "rename project"                        200 '"name":"Website v2"'            -X PATCH "$B/projects/2" -H "$H" -d '{"name":"Website v2"}'
 check "PATCH with nothing is 400"             400 'send at least one field to change' -X PATCH "$B/projects/2" -H "$H" -d '{}'
-# clean up the two helper projects so the numbers below stay simple
+# Remove the temporary project so subsequent test IDs stay predictable.
 curl -s -X DELETE "$B/projects/2" -H "$AUTH" > /dev/null
 
 section "[M6-7] Tasks and workflow"
